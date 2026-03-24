@@ -1,10 +1,10 @@
-document.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('load', () => {
   const cards = document.querySelectorAll('.card');
 
   cards.forEach(card => {
     card.addEventListener('click', (e) => {
-      
-      // evitar conflictos si haces click en botón
+
+      // ❌ evitar que el botón dispare la card
       if (e.target.tagName === 'BUTTON') return;
 
       const isActive = card.classList.contains('active');
@@ -25,3 +25,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+
+// 🔽 FUNCIÓN DE DESCARGA
+function descargarArchivo(e, url) {
+  e.stopPropagation(); // 🔥 clave para que no active la card
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
